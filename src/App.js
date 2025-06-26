@@ -1,10 +1,11 @@
 import './App.css';
+import { useState } from 'react';
 
 function App() {
-  let name="Kyaw Kyaw";
+  let [name,setName]=useState("Kyaw Kyaw");
 
   let changeName=()=>{
-      name="Aung Aung";
+      setName('Aung Aung');
       console.log(name);
   }
 
