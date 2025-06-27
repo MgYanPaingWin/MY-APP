@@ -1,18 +1,42 @@
-import './App.css';
-import { useState } from 'react';
+import "./App.css";
+import { useState } from "react";
 
 function App() {
-  let [name,setName]=useState("Kyaw Kyaw");
+  let [name, setName] = useState("Kyaw Kyaw");
+  let [posts,setPosts]=useState([
+    {
+      id : 1,
+      title: 'First post'
+    },
+    {
+      id : 2,
+      title: 'Second post'
+    },
+    {
+      id : 3,
+      title: 'Third post'
+    }
+  ]);
 
-  let changeName=()=>{
-      setName('Aung Aung');
-      console.log(name);
-  }
+  console.log(posts);
+
+  let changeName = () => {
+    setName("Aung Aung");
+    console.log(name);
+  };
 
   return (
-    <div className='app'>
-    <h1>Hello {name}</h1>
-    <button onClick={changeName}>change name</button>
+    <div className="app">
+      <h1>Hello {name}</h1>
+      <button onClick={changeName}>change name</button>
+
+      <h1>Posts</h1>
+      <ul>
+        {posts.map((post)=>(
+          <li key={post.id}>{post.title}</li>
+        ))}
+      </ul>
+
     </div>
   );
 }
