@@ -1,7 +1,7 @@
 import React from "react";
 import './index.css';
 
-export default function Navbar() {
+export default function Navbar({setShowModal}) {
   return (
     <nav>
       <div className="container">
@@ -9,8 +9,9 @@ export default function Navbar() {
         <ul>
           <li>Home</li>
           <li>Posts </li>
+          <li onClick={()=>setShowModal(true)}>Sign In </li>
         </ul>
       </div>
-    </nav>
+    </nav> 
   );
 }
