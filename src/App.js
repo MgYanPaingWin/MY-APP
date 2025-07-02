@@ -2,6 +2,7 @@ import "./App.css";
 import { useState } from "react";
 import Navbar from "./components/Navbar/index";
 import PostsList from "./components/PostsList/index";
+import Modal from "./components/Modal/index";
 
 function App() {
   let [posts, setPosts] = useState([
@@ -24,6 +25,14 @@ function App() {
       <Navbar/>
 
       <PostsList posts={posts}/>
+
+      <Modal>
+        {/* modal content  */}
+        <h2>Zoom class is available now</h2>
+        <p>feel free to <a href="">join</a> here</p>
+      </Modal>
+
+      
       </>
   );
 }
