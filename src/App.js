@@ -32,7 +32,7 @@ function App() {
         <p>feel free to <a href="">join</a> here</p>
       </Modal> */}
 
-      {showModal && <Modal danger={false}>
+      {showModal && <Modal danger={true}>
         <h2>Terms and Conditions</h2>
         <p>
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas eum veritatis reiciendis laboriosam quidem fugiat laborum sapiente explicabo possimus earum!
