@@ -1,11 +1,15 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import "./index.css";
 
 export default function Index({addPost}) {
-  let [title, setTitle] = useState("");
+  // let [title, setTitle] = useState("");
+
+  let title=useRef();
+
 
   let resetForm = () => {
-    setTitle("");
+    // setTitle("");
+    title.current.value='';
     console.log("updated successfully");
   };
 
@@ -13,9 +17,9 @@ export default function Index({addPost}) {
     e.preventDefault(); //prevent refreshing page
     let post={
       id : Math.floor(Math.random()*10000),
-      title : title
+      title : title.current.value
     } 
-
+ 
     resetForm();
     addPost(post);
   }
@@ -27,8 +31,7 @@ export default function Index({addPost}) {
         <label htmlFor="">Title</label>
         <input
           type="text"
-          onChange={(e) => setTitle(e.target.value)}
-          value={title}
+          ref={title}
         />
       </div>
       <div className="form-control">
